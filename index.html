@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>看图写话练习纸生成器</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+    <div class="app-container">
+        <aside class="control-panel no-print">
+            <h2>🎛️ 设置面板</h2>
+            
+            <div class="control-group">
+                <label for="themeColor">🎨 主题颜色：</label>
+                <input type="color" id="themeColor" value="#8CC63F">
+            </div>
+
+            <div class="control-group">
+                <label for="fontSelect">🔤 字体选择：</label>
+                <select id="fontSelect">
+                    <option value="'PingFang SC', 'Microsoft YaHei', sans-serif">苹方（系统默认）</option>
+                    <option value="'LXGWWenKaiTC'">霞鹜文楷 TC</option>
+                    <option value="'MaShanZheng'" selected>马善政（马字体）</option>
+                    <option value="'ZCOOLKuaiLe'">ZCOOL 快乐体</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="imageUpload">🖼️ 上传主图：</label>
+                <input type="file" id="imageUpload" accept="image/*">
+            </div>
+
+            <div class="control-group">
+                <label for="sideTopText">📝 左上侧文字：</label>
+                <input type="text" id="sideTopText" value="看图写话彩图版">
+            </div>
+
+            <div class="control-group">
+                <label for="sideTitleText">🏷️ 左中侧标题：</label>
+                <input type="text" id="sideTitleText" value="028.包扎小伤口">
+            </div>
+
+            <div class="control-group">
+                <label for="essayInput">✍️ 范文内容：</label>
+                <div class="essay-hint">第一行为标题（居中），超出字数自动截断</div>
+                <textarea id="essayInput" rows="8" placeholder="第一行输入标题&#10;第二行起输入正文..."></textarea>
+                <div class="essay-counter" id="essayCounter">已用 0 / 196 字</div>
+            </div>
+
+            <div class="control-group">
+                <label for="sideBottomText">©️ 左下侧版权：</label>
+                <input type="text" id="sideBottomText" value="@贝东的超级老爸">
+            </div>
+
+            <div class="control-actions">
+                <button id="printBtn" class="primary-btn">🖨️ 打印 / 导出为 PDF</button>
+                <button id="screenshotBtn" class="secondary-btn">📸 截图为 PNG</button>
+            </div>
+        </aside>
+
+        <main class="preview-panel">
+            <div class="a4-canvas" id="worksheetCanvas">
+                
+                <div class="canvas-wrapper">
+                    
+                    <div class="sidebar">
+                        <div class="sidebar-top">
+                            <div class="star-icon">⭐</div>
+                            <div class="vertical-text top-text" id="displaySideTop">看图写话彩图版</div>
+                        </div>
+                        <div class="sidebar-middle">
+                            <div class="vertical-text title-text" id="displaySideTitle">028.包扎小伤口</div>
+                        </div>
+                        <div class="sidebar-bottom">
+                            <div class="vertical-text bottom-text" id="displaySideBottom">@贝东的超级老爸</div>
+                        </div>
+                    </div>
+
+                    <div class="main-content">
+                        
+                        <div class="image-section">
+                            <div class="image-placeholder" id="displayMainImage">
+                                <span>请在左侧上传四宫格图片</span>
+                            </div>
+                            <div class="stamp-box"></div>
+                        </div>
+
+                        <div class="grid-section" id="characterGrid"></div>
+
+                        <div class="footer-section">
+                            <span class="info-item info-item--name">姓名：</span>
+                            <span class="info-item info-item--date">日期：</span>
+                            <span class="info-item info-item--time">用时：</span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="libs/dom-to-image.min.js"></script>
+    <script src="script.js"></script>
+    <script src="logo.js"></script>
+</body>
+</html>
